@@ -16,10 +16,6 @@
 
 ## Установка Node.js в Node Version Manager (nvm)
 
-
-## BIN
-
-`wget https://nodejs.org/dist/v17.9.1/node-v17.9.1-linux-x64.tar.xz`
 ` sudo apt install build-essential checkinstall`
 
 Также нам понадобится libssl:
@@ -67,3 +63,11 @@
 ### Установка npm
 
 `sudo apt install npm`
+
+## BIN
+
+`wget https://nodejs.org/dist/v17.9.1/node-v17.9.1-linux-x64.tar.xz`
+
+`tar xJf node-v17.9.1-linux-x64.tar.xz --strip 1`
+
+`rm node-v17.9.1-linux-x64.tar.xz`
