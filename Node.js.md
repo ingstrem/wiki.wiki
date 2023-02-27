@@ -68,6 +68,6 @@
 
 `wget https://nodejs.org/dist/v17.9.1/node-v17.9.1-linux-x64.tar.xz`
 
-`tar xJf node-v17.9.1-linux-x64.tar.xz --strip 1`
+`tar xJf node-v13.14.0-linux-x64.tar.xz --strip 1`
 
-`rm node-v17.9.1-linux-x64.tar.xz`
+`rm node-v13.14.0-linux-x64.tar.xz`
