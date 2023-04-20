@@ -64,7 +64,7 @@
 
 ### Установка npm
 
-`sudo apt install npm`
+`sudo apt-get install nodejs`
 
 ## BIN
 
