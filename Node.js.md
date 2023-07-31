@@ -55,6 +55,7 @@
 `nvm uninstall 14.0`
 
 ## Установка Node.js из репозиториев Ubuntu
+Для обновления репозитория введите команду:
 
 `curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -`
 
