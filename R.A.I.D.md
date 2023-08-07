@@ -1,4 +1,5 @@
-https://losst.pro/programmnyj-raid-v-linux
+1. https://internet-lab.ru/mdadm_raid10
+2. https://losst.pro/programmnyj-raid-v-linux
 
 
 Просмотр подключённых устройств:
