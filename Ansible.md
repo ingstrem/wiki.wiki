@@ -1,6 +1,7 @@
 Первоисточник: `https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples`
 
-[Получение информации](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#info)
+[Получение информации](#get-information)
+
 [Работа с переменными](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#vars)
 [Проверки и условия](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#when)
 [Работа с репозиториями](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#repo)
@@ -23,6 +24,7 @@
 [Meta](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#meta)
 [Разное](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#other)
 
+<a id="get-information"></a>
 ## Получение информации
 Сюда войдут примеры, которые позволят собирать информацию, выводить ее на экран, помогать в отладке и всякое такое.
 
