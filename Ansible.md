@@ -198,7 +198,7 @@ ansible-playbook ... --extra-vars "@secrets_file.yml"
 О lookup + env: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/env_lookup.html.
 
 <a id="conditions"></a>
-##Проверки, условия и действия на основе этих проверок
+## Проверки, условия и действия на основе этих проверок
 В данную группу войдут действия, которые помогут нам ограничить выполнение задач или изменить ход выполнения.
 
 1. Проверка на пустую папку.
