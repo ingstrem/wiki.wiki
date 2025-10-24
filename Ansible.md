@@ -2,8 +2,10 @@
 
 [Получение информации](#get-information)
 
-[Работа с переменными](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#vars)
-[Проверки и условия](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#when)
+[Работа с переменными](#vars)
+
+[Проверки и условия](#conditions)
+
 [Работа с репозиториями](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#repo)
 [Установки пакетов, модулей и расширений](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#install)
 [Настройка системы](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#system)
@@ -117,7 +119,8 @@
 ```
 * в данном случае мы взяли переменную, которую получили в примере выше и разбили строку по знаку ":". Таким образом, мы получим массив данных, который будет сохранен в переменную my_hosts.
 
-Работа с переменными
+<a id="vars"></a>
+## Работа с переменными
 В сценариях нам постоянно нужно будет использовать переменные. Их можно передавать при запуске, получать в процессе выполнения задач или описать в самом сценарии заранее. Рассмотрим эти действия на некоторых примерах.
 
 1. Переменные в ролях.
@@ -194,7 +197,8 @@ ansible-playbook ... --extra-vars "@secrets_file.yml"
 ```
 О lookup + env: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/env_lookup.html.
 
-Проверки, условия и действия на основе этих проверок
+<a id="conditions"></a>
+##Проверки, условия и действия на основе этих проверок
 В данную группу войдут действия, которые помогут нам ограничить выполнение задач или изменить ход выполнения.
 
 1. Проверка на пустую папку.
