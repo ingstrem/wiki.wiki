@@ -53,8 +53,10 @@
 ```
 Также мы можем обратиться к конкретному элементу массива ansible_facts, получив информацию о конкретной настройке или опции:
 
+```
     ...
     ansible_facts.hostname
+```
 
 О setup: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/setup_module.html.
 
@@ -63,20 +65,20 @@
 Выполняется с помощью различных модулей с окончанием _facts. Рассмотрим примеры.
 
 а) список сервисов. Для этого существует service_facts:
-
+```
 - name: Populate service facts
   ansible.builtin.service_facts:
 
 - name: Print all available services
   debug:
     var: ansible_facts.services
-
+```
 * цель достигается двумя задачами. В первой мы собираем информацию о сервисах с помощью service_facts, второй — выводим на экран содержимое.
 
 О service_facts: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/service_facts_module.html.
 
 б) установленные пакеты. Используем package_facts:
-
+```
 - name: Gather the package facts
   package_facts:
     manager: auto
@@ -84,17 +86,17 @@
 - name: Print all available packages
   debug:
     var: ansible_facts.packages
-
+```
 О package_facts: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/package_facts_module.html.
 
 3. Отображение на экран переменной.
 
 Выше мы уже использовали debug для отображения переменной — принцип тот же:
-
+```
 - name: Show Value of Variable
   debug:
     msg: "{{ variable }}"
-
+```
 * при выполнении задачи на экране мы увидим значение переменной variable. Обратите внимание, что запись ansible.builtin.debug и debug — это одно и то же, то есть, ansible.builtin можно не писать.
 
 О debug: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/debug_module.html.
@@ -102,17 +104,17 @@
 4. Сохранение результата при выполнении задания.
 
 Создать и использовать переменную можно в процессе выполнения работы с помощью директивы register:
-
+```
 - name: Run a shell command and register its output as a variable
   shell: command
   register: command_result
-
+```
 Также нам может понадобиться сохранить в переменную результат обработки переменной:
-
+```
 - name: Set variable
   set_fact:
     my_hosts: "{{ command_result.stdout }}"
-
+```
 * в данном случае мы взяли переменную, которую получили в примере выше и разбили строку по знаку ":". Таким образом, мы получим массив данных, который будет сохранен в переменную my_hosts.
 
 Работа с переменными
@@ -123,15 +125,15 @@
 Для описания переменных в ролях существуют два каталога — vars и defaults. Последние имеют самый низкий приоритет, это значит, что их можно переопределить.
 
 Независимо от каталога, в котором идет описание переменной, синтаксис один:
-
+```
 hostname: mail.dmosk.local
-
+```
 * в данном примере определена переменная hostname со значением mail.dmosk.local.
 
 2. Переменные в файле inventory.
 
 Инвентарный файл используется для описания хостов, которые могут быть задействованы при работе сценариев ansible. Переменная может быть определена на уровне всех хостов или на уровне конкретного хоста:
-
+```
 all:
   vars:
     tower_user_name: master
@@ -140,47 +142,48 @@ all:
       human_name: mail
     192.168.0.11:
       human_name: www
-
+```
 * в нашем примере будут определены 3 переменные:
-
+```
 tower_user_name для всех машин.
 human_name для 192.168.0.10.
 human_name для 192.168.0.11.
+```
 3. Переменные в плейбуке.
 
 Задаются в файле плейбука:
-
+```
 - hosts: all
   ...
   vars:
     vm_name: test-vm
-
+```
 * в данном примере это переменная vm_name.
 
 4. При запуске плейбука.
 
 Когда мы запускаем на выполнение наш плейбук, мы можем передать переменные с помощью опции extra-vars:
-
+```
 ansible-playbook ... --extra-vars "{ 'address':'dmosk.local', 'version':'5.1.2' }"
-
+```
 * передаем переменные address и version.
 
 Также extra-vars принимает в качестве значений файл, в котором будут переменные:
-
+```
 ansible-playbook ... --extra-vars "@secrets_file.yml"
-
+```
 5. Системные переменные.
 
 Мы можем использовать не только определенные нами переменные, но и вытаскивать системные переменные. Для этого используется плагин lookup вместе с модулем env:
-
+```
 - name: Show Value of System Variable
   debug:
     var: lookup('env', 'HOME')
-
+```
 * в данном примере мы получим значение системной переменной HOME (домашней директории пользователя, под которым запущен сценарий ansible).
 
 Или можно записать ее в переменную, чтобы использовать в других задачах:
-
+```
 - name: Set sys_home From System Variable
   set_fact:
     sys_home: "{{ lookup('env', 'HOME') }}"
@@ -188,7 +191,7 @@ ansible-playbook ... --extra-vars "@secrets_file.yml"
 - name: Show Value of sys_home Variable
   debug:
     var: sys_home
-
+```
 О lookup + env: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/env_lookup.html.
 
 Проверки, условия и действия на основе этих проверок
@@ -201,7 +204,7 @@ ansible-playbook ... --extra-vars "@secrets_file.yml"
 получении списка файлов в целевом каталоге (например, с помощью команды ls) и регистрации полученного значения в переменную с помощью register.
 проверка содержимого переменной, которую мы получили на шаге 1 с помощью when.
 Пример будет таким:
-
+```
 - name: Register Contents of PGDATA Folder
   shell: ls /var/lib/postgresql/11/main
   register: pg_contents
@@ -211,7 +214,7 @@ ansible-playbook ... --extra-vars "@secrets_file.yml"
   environment:
     PGDATA: "/var/lib/postgresql/11/main"
   when: pg_contents["stdout_lines"] | length == 0
-
+```
 * в данном примере мы в первой задаче выводим содержимое каталога /var/lib/postgresql/11/main и помещаем его в переменную pg_contents. Во второй задаче мы уже проверяем с помощью when количество строк — если их 0, то тогда выполняем команду initdb. На практике, это важно, так как инициализация базы PostgreSQL при непустом каталоге выводит сообщение об ошибке.
 
 О when: https://docs.ansible.com/ansible/latest/user_guide/playbooks_conditionals.html.
@@ -219,11 +222,11 @@ ansible-playbook ... --extra-vars "@secrets_file.yml"
 2. Проверить, определена ли переменная.
 
 Для этого используется опция is defined (определена) или is not defined (не определена):
-
+```
 when: pgpro is defined
 
 when: pgpro is not defined
-
+```
 * в данном примере мы проверим наличие переменной pgpro. На практике такая проверка имеет значение, так как если мы попробуем выполнить действия с несуществующей переменной, Ansible нам вернет ошибку.
 
 В официальной документации про это сказано в статье о when (ссылка выше).
@@ -231,14 +234,14 @@ when: pgpro is not defined
 3. Выполнение команды, если сервис в рабочем состоянии.
 
 Нам необходимо получить информацию о службах с помощью service_facts, после чего можно уже делать проверку с помощью when:
-
+```
 - name: Populate service facts
   ansible.builtin.service_facts:
 
 - name: Stop Service If Running One
   shell: systemctl stop apache2
   when: ansible_facts.services["apache2.service"].state | default(false) == "running"
-
+```
 * в данном примере мы проверим, есть ли служба apache2 и запущена ли она. Если это так, то мы ее останавливаем.
 
 Подробнее о service_facts можно прочитать в документации (ссылка выше в разделе 4. Получить список сервисов).
@@ -246,7 +249,7 @@ when: pgpro is not defined
 4. Существует ли файл.
 
 Проверка может быть выполнена с помощью stat:
-
+```
 - name: Register File Stat
   stat:
     path: /etc/nginx/nginx.conf
@@ -255,7 +258,7 @@ when: pgpro is not defined
 - name: Cat file if exists
   shell: cat /etc/nginx/nginx.conf
   when: stat_result.stat.exists
-
+```
 * в данном примере будет выполнено чтение файла /etc/nginx/nginx.conf, если он существует.
 
 О stat: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/stat_module.html.
@@ -265,7 +268,7 @@ when: pgpro is not defined
 С помощью переменных ansible_os_family и ansible_distribution_major_version мы можем получить информацию об операционной системы, которая работает на целевом компьютере. Это можно использовать для выполнения проверок и задания условий.
 
 а) Проверка по семейству:
-
+```
 - name: Run task1 if OS is Debian
   ...
   when: ansible_os_family == "Debian"
@@ -273,11 +276,11 @@ when: pgpro is not defined
 - name: Run task2 if OS is Red Hat
   ...
   when: ansible_os_family == "RedHat"
-
+```
 * в данном примере мы запустим задачу task1 в системах на основе Debian и task2 — на основе RedHat.
 
 б) Проверка по версии системы:
-
+```
 - name: Run task1 if OS is Debian 9
   ...
   when: ansible_os_family == "Debian" and ansible_distribution_major_version == "9"
@@ -289,7 +292,7 @@ when: pgpro is not defined
 - name: Run task3 if OS is Red Hat less 8
   ...
   when: ansible_os_family == "RedHat" and ansible_distribution_major_version | int < 8
-
+```
 * в данном примере мы запустим задачу task1 в системах на основе Debian версии 9, task2 — на основе RedHat версии 8 и task3 на системах ниже 8 версии.
 
 6. Выдать ошибку и остановить выполнение.
@@ -297,23 +300,23 @@ when: pgpro is not defined
 Для этого предусмотрен модуль fail или опция задания failed_when. Рассмотрим примеры использования обоих.
 
 а) Модуль fail. Является отдельным заданием. Его можно выполнить просто так, но без условия его применение нелогично. Пример:
-
+```
 - name: Stop the executing if variable is empty
   fail:
     msg: The variable srv_ip is not defined or its empty.
   when: srv_ip is not defined or srv_ip == ""
-
+```
 * в нашем примере, если переменная srv_ip окажется пустой или неопределенной, мы получим ошибку с сообщением, определенным в опции msg.
 
 О fail: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/fail_module.html.
 
 б) Опция failed_when. Задает условие, при соблюдении которого задание выполняется с ошибкой, например:
-
+```
 - name: Fail task when the command error output prints FAILED
   ansible.builtin.command: /usr/bin/example-command -x -y -z
   register: command_result
   failed_when: "'FAILED' in command_result.stderr"
-
+```
 * данный пример с официального сайта ansible (ссылка ниже). Задание выдаст ошибку, если в результате выполнения скрипта /usr/bin/example-command будет текст FAILED.
 
 О failed_when: [https://docs.ansible.com/ansible/latest/user_guide/playbooks_error_handling.html](https://docs.ansible.com/ansible/latest/user_guide/playbooks_error_handling.html#handlers-and-failure).
@@ -331,11 +334,11 @@ when: pgpro is not defined
 Рассмотрим несколько примеров.
 
 а) Ожидаение файла:
-
+```
 - name: Wait rpm file
   wait_for:
     path: /tmp/build/my_package.rpm
-
+```
 * в данном примере выполнение плейбука остановится, пока по пути /tmp/build/my_package.rpm не появится файл.
 
 б) Ждем, пока хост не станет доступен по SSH:
