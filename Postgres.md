@@ -1,3 +1,21 @@
+Есть несколько способов делать бэкап базы данных:
+
+- SQL-дамп — сохранение структуры и данных в .sql-файл.
+- Физическое копирование — дублирование файлов базы на диске.
+- Снимки (snapshots) — резервное копирование средствами файловой системы или облака.
+- Потоковая репликация — поддержание резервной базы в актуальном состоянии.
+
+Ручной бэкап через pg_dump
+
+```
+pg_dump -U username -d database_name -F c -f backup.dump
+```
+
+Восстановеление базы
+```
+pg_restore -U username -d database_name -c backup.dump
+```
+
 5. Бэкапы в Docker
 ```
 docker exec -t my_postgres pg_dump -U username -F c database_name > /backup/backup.dump
