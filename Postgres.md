@@ -15,6 +15,15 @@ pg_dump -U username -d database_name -F c -f backup.dump
 ```
 pg_restore -U username -d database_name -c backup.dump
 ```
+### Автоматизация с cron
+```
+crontab -e
+```
+Добавляем задачу для создания бэкапа каждый день в 02:00:
+
+```
+0 2 * * * pg_dump -U username -d database_name -F c -f /backup/$(date +\%F).dump
+```
 
 5. Бэкапы в Docker
 ```
