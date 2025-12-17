@@ -17,6 +17,8 @@ src/
 │   ├── account/      # Account domain module
 │   │   └── ...
 │   └── ...
+├── queue/
+├── tasks/
 ├── main.ts           # Application entry point
 ├── app.module.ts     # Root module
 ├── app.controller.ts # Root controller (optional)
