@@ -37,4 +37,64 @@ URL
 [Проверка интеграции](https://docs.testit.software/user-guide/work-with-projects/set-up-webhooks/set-ip-ci-in-jenkins-using-webhooks.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D0%B8)
 Запустите автотесты в Jenkins.
 Перейдите к логам, нажав Посмотреть журнал.
-В логах можно увидеть результирующий запрос и ответ от внешней системы:
+
+## Jenkinsfile
+
+В качестве альтернативы, вы можете вывести список всех переменных окружения, выполнив printenvкоманду оболочки.
+
+```
+pipeline {
+    agent any
+
+    stages {
+        stage("Env Variables") {
+            steps {
+                sh "printenv"
+            }
+        }
+    }
+}
+```
+
+```
+stage('Production') {
+    steps {
+        // Уведомляем Jira о старте деплоя
+        jiraSendDeploymentInfo(
+            environmentId: 'us-prod-1',
+            environmentName: 'us-prod-1',
+            environmentType: 'production',
+            serviceIds: ['<YOUR-SERVICE-ID>'],
+            site: '<YOUR-SITE>.atlassian.net',
+            state: 'in_progress'
+        )
+        sh 'echo Deploy to Production starting...'
+    }
+    post {
+        success {
+            echo 'Deployment successful'
+            // Отправляем уведомление в Jira о завершении успешного деплоя
+            jiraSendDeploymentInfo(
+                environmentId: 'us-prod-1',
+                environmentName: 'us-prod-1',
+                environmentType: 'production',
+                serviceIds: ['<YOUR-SERVICE-ID>'],
+                site: '<YOUR-SITE>.atlassian.net',
+                state: 'successful'
+            )
+        }
+        failure {
+            echo 'Deployment failed'
+            // Сообщаем Jira о неудачном деплое
+            jiraSendDeploymentInfo(
+                environmentId: 'us-prod-1',
+                environmentName: 'us-prod-1',
+                environmentType: 'production',
+                serviceIds: ['<YOUR-SERVICE-ID>'],
+                site: '<YOUR-SITE>.atlassian.net',
+                state: 'failed'
+            )
+        }
+    }
+}
+```
