@@ -10,7 +10,7 @@
 
 [Установки пакетов, модулей и расширений](#install-packages)
 
-[Настройка системы](#get-information)
+[Настройка системы](#system-settings)
 
 [Работа с системами безопасности](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#security)
 
