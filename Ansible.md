@@ -7,9 +7,13 @@
 [Проверки и условия](#conditions)
 
 [Работа с репозиториями](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#repo)
-[Установки пакетов, модулей и расширений](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#install)
+
+[Установки пакетов, модулей и расширений](#install-packages)
+
 [Настройка системы](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#system)
+
 [Работа с системами безопасности](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#security)
+
 [Работа с папками и файлами](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#files)
 [Содержимое файлов](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#strings)
 [Управление сертификатами](https://www.dmosk.ru/miniinstruktions.php?mini=ansible-examples#ssl)
@@ -479,13 +483,16 @@ Ansible может не распозновать некоторые репози
 
 Выполняется с помощью модуля apt и опции update_cache:
 
+```
 - name: Update repositories cache
   apt:
     update_cache: yes
+```
 
 Об apt: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/apt_module.html.
 
-Установки пакетов, модулей и расширений
+<a id="install-packages"></a>
+# Установки пакетов, модулей и расширений
 В данном разделе мы коснемся всего, что приводит к установке чего бы то ни было. А именно:
 
 Установки пакетов в систему.
@@ -587,10 +594,12 @@ absent — пакет должен быть удален.
 
 Установка модулей в nodejs выполняется с помощью npm. Для него в ansible есть отдельная функция:
 
+```
 - name: Install nodejs modules.
   npm:
     name: newman
     global: yes
+```
 
 * в данном примере будет выполнена установка newman, которая будет доступна всем проектам (опция global).
 
@@ -677,21 +686,25 @@ absent — пакет должен быть удален.
 
 а) Простая учетная запись:
 
+```
 - name: Create User1
   user:
     name: user1
     shell: /bin/bash
     create_home: yes
+```
 
 * в данном примере мы создадим пользователя user1 с домашней директорией. Также мы указали для использования командную оболочку /bin/bash.
 
 б) Для создания системной учетной записи нам достаточно:
 
+```
 - name: Create User Consul
   user:
     name: consul
     system: yes
     comment: "Consul Agent"
+```
 
 * в данном примере будет создана учетная запись consul.
 
@@ -720,10 +733,12 @@ absent — пакет должен быть удален.
 
 д) Создание группы:
 
+```
 - name: Создаем группу vmail
   group:
     name: vmail
     state: present
+```
 
 О group: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/group_module.html.
 
